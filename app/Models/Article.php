@@ -46,8 +46,8 @@ class Article extends Model
         return $this->filter($filters, 'tag', 'tags', 'name')
             ->filter($filters, 'author', 'user', 'username')
             ->filter($filters, 'favorited', 'users', 'username')
-            ->when(array_key_exists('offset', $filters), function ($q) use ($filters) {
-                $q->offset($filters['offset'])->limit($filters['limit']);
+            ->when(array_key_exists('limit', $filters) || array_key_exists('offset', $filters), function ($q) use ($filters) {
+                $q->offset($filters['offset'] ?? 0)->limit($filters['limit'] ?? 20);
             })
             ->with('user', 'users', 'tags', 'user.followers')
             ->get();
